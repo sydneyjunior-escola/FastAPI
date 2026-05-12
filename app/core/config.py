@@ -21,7 +21,7 @@ class Settings(BaseSettings):
     db_host: str
     db_port: int = 3306
     db_name: str
-    """Caminho local para o ficheiro CA (ex.: ca.pem da Aiven). Vazio = sem SSL explícito."""
+    """Caminho local para o arquivo CA (ex.: ca.pem da Aiven). Vazio = sem SSL explícito."""
     db_ssl_ca: str | None = None
 
     @field_validator("db_ssl_ca", mode="before")

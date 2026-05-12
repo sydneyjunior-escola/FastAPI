@@ -20,7 +20,7 @@ def health() -> dict[str, str]:
 class DatabaseHealthResponse(BaseModel):
     status: Literal["healthy"] = "healthy"
     connected: bool = True
-    latency_ms: float = Field(description="Tempo até SELECT 1 completar")
+    latency_ms: float = Field(description="Tempo até o SELECT 1 concluir")
     dialect: str = Field(description="Nome do dialeto SQLAlchemy (ex.: sqlite, postgresql)")
     server_version: str | None = Field(
         default=None,

@@ -22,7 +22,7 @@ Versões fixas em `requirements.txt`.
 
 ```
 FastAPI/
-├── README.md                 # Este ficheiro — manter alinhado ao código
+├── README.md                 # Este arquivo — manter alinhado ao código
 ├── requirements.txt
 ├── .env                      # Local (não versionar — está no .gitignore)
 ├── .env.example              # Modelo de variáveis
@@ -40,14 +40,14 @@ FastAPI/
                 └── health.py # /health e /health/db
 ```
 
-Novos recursos: novos routers em `app/api/v1/routes/`, registar em `app/api/v1/router.py`. Modelos ORM herdam `Base` de `app.core.database`.
+Novos recursos: novos routers em `app/api/v1/routes/`, registrar em `app/api/v1/router.py`. Modelos ORM herdam `Base` de `app.core.database`.
 
 ---
 
 ## Pré-requisitos
 
 - Python 3.11+ instalado no sistema (no terminal, `python3 --version` ou `python --version` deve mostrar a versão).
-- Conta MySQL acessível (ex.: **Aiven**) e ficheiro **CA** se o serviço exigir SSL.
+- Conta MySQL acessível (ex.: **Aiven**) e o arquivo **CA** se o serviço exigir SSL.
 
 ---
 
@@ -56,14 +56,14 @@ Novos recursos: novos routers em `app/api/v1/routes/`, registar em `app/api/v1/r
 O **ambiente virtual** é uma pasta (aqui chamada `.venv`) onde ficam instaladas as bibliotecas **só deste projeto**. Assim não misturamos versões com outros cursos ou projetos no mesmo computador.
 
 - **Criar o `.venv`** — faz-se **uma vez** (por pasta do projeto), com `python -m venv .venv`.
-- **Ativar o `.venv`** — faz-se **sempre que abres um novo terminal** para trabalhar neste projeto. Enquanto estiver ativo, o comando `pip` e o `python` passam a usar essa pasta. No Linux/macOS usa-se o comando `source ...`; no Windows, outro comando equivalente (abaixo).
+- **Ativar o `.venv`** — faz-se **sempre que você abrir um novo terminal** para trabalhar neste projeto. Enquanto estiver ativo, o comando `pip` e o `python` passam a usar essa pasta. No Linux/macOS usa-se o comando `source ...`; no Windows, outro comando equivalente (abaixo).
 - Quando o ambiente está ativo, costuma aparecer `(.venv)` no início da linha do terminal.
 
 ---
 
 ## Configuração (primeira vez no projeto)
 
-Faz isto na **raiz** do repositório (a pasta onde está o `requirements.txt`).
+Faça isso na **raiz** do repositório (a pasta onde está o `requirements.txt`).
 
 ### 1. Abrir o terminal nessa pasta
 
@@ -81,7 +81,7 @@ cd C:\caminho\para\FastAPI
 
 ### 2. Criar o ambiente virtual (uma vez)
 
-Isto só cria a pasta `.venv`. **Não instala** ainda as bibliotecas do projeto.
+Isso só cria a pasta `.venv`. **Ainda não instala** as bibliotecas do projeto.
 
 **Linux / macOS**
 
@@ -95,11 +95,11 @@ python3 -m venv .venv
 python -m venv .venv
 ```
 
-Se `python3` não existir no Windows, experimenta `python` no lugar.
+Se `python3` não existir no Windows, tente `python` no lugar.
 
 ### 3. Ativar o ambiente virtual (cada sessão de terminal)
 
-**Sempre** que abrires um **novo** terminal para desenvolver, entra de novo na pasta do projeto (passo 1) e corre **só** a ativação:
+**Sempre** que você abrir um **novo** terminal para desenvolver, entre de novo na pasta do projeto (passo 1) e execute **somente** a ativação:
 
 **Linux / macOS**
 
@@ -113,10 +113,10 @@ source .venv/bin/activate
 .\.venv\Scripts\Activate.ps1
 ```
 
-Se o PowerShell bloquear scripts, numa sessão de administrador podes permitir só para o utilizador:  
+Se o PowerShell bloquear scripts, em uma sessão como administrador você pode liberar só para o seu usuário:  
 `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`
 
-Confirma que aparece `(.venv)` no prompt. Para **sair** do ambiente virtual noutro momento: `deactivate`.
+Confira se aparece `(.venv)` no prompt. Para **sair** do ambiente virtual em outro momento: `deactivate`.
 
 ### 4. Instalar as dependências do projeto (primeira vez, ou após mudanças no `requirements.txt`)
 
@@ -128,7 +128,7 @@ pip install -r requirements.txt
 
 (O mesmo comando serve em Linux, macOS e Windows com venv ativo.)
 
-### 5. Copiar o ficheiro de configuração local
+### 5. Copiar o arquivo de configuração local
 
 **Linux / macOS**
 
@@ -144,27 +144,27 @@ Copy-Item .env.example .env
 
 ### 6. Editar o `.env`
 
-Abre o ficheiro `.env` num editor e preenche com os teus dados. Referência rápida:
+Abra o arquivo `.env` em um editor e preencha com seus dados. Consulta rápida:
 
 | Variável | Descrição |
 |----------|-----------|
 | `APP_NAME` | Título da app na documentação OpenAPI |
 | `DEBUG` | `true` ativa echo SQL no SQLAlchemy |
-| `HOST` / `PORT` | Referência para documentação; o Uvicorn usa os argumentos da linha de comandos |
-| `DB_USER` | Utilizador MySQL |
-| `DB_PASSWORD` | Palavra-passe |
+| `HOST` / `PORT` | Referência para documentação; o Uvicorn usa os argumentos da linha de comando |
+| `DB_USER` | Usuário MySQL |
+| `DB_PASSWORD` | Senha |
 | `DB_HOST` | Host (ex.: `*.a.aivencloud.com`) |
 | `DB_PORT` | Porta do serviço |
-| `DB_NAME` | Nome da base de dados |
+| `DB_NAME` | Nome do banco de dados |
 | `DB_SSL_CA` | Caminho para o CA (ex.: `./ca.pem`). Vazio = sem `ssl` explícito no cliente |
 
 ---
 
 ## Executar o backend (dia a dia)
 
-1. Abre o terminal na **raiz** do projeto (onde está o `requirements.txt`).
-2. **Ativa** o ambiente virtual (secção “3. Ativar…” acima): `source .venv/bin/activate` (Linux/macOS) ou `.\.venv\Scripts\Activate.ps1` (PowerShell).
-3. Arranca o servidor:
+1. Abra o terminal na **raiz** do projeto (onde está o `requirements.txt`).
+2. **Ative** o ambiente virtual (seção “3. Ativar…” acima): `source .venv/bin/activate` (Linux/macOS) ou `.\.venv\Scripts\Activate.ps1` (PowerShell).
+3. **Inicie** o servidor:
 
 **Linux / macOS**
 
@@ -178,7 +178,7 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-**Sem ativar o venv** (menos habitual): podes chamar o executável dentro da pasta `.venv`:
+**Sem ativar o venv** (menos comum): você pode chamar o executável dentro da pasta `.venv`:
 
 **Linux / macOS**
 
@@ -196,7 +196,7 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 - **ReDoc:** http://127.0.0.1:8000/redoc  
 - **OpenAPI JSON:** http://127.0.0.1:8000/openapi.json  
 
-Para parar o servidor: no terminal onde está a correr, **Ctrl+C**.
+Para parar o servidor: no terminal onde ele estiver rodando, **Ctrl+C**.
 
 ---
 
@@ -204,15 +204,15 @@ Para parar o servidor: no terminal onde está a correr, **Ctrl+C**.
 
 | Método | Caminho | Descrição |
 |--------|---------|-----------|
-| GET | `/` | Mensagem simples e ponteiro para `/docs` |
-| GET | `/v1/health` | Saúde da API (sem base de dados) |
+| GET | `/` | Mensagem simples e link para `/docs` |
+| GET | `/v1/health` | Saúde da API (sem banco de dados) |
 | GET | `/v1/health/db` | Conexão ao MySQL, latência e versão do servidor quando disponível (`503` se falhar) |
 
 ---
 
 ## Manutenção deste README
 
-Em **qualquer alteração estrutural** (novas pastas, routers, variáveis de ambiente, dependências, comandos de arranque ou fluxo de deploy), **atualize este README na mesma alteração** para o próximo desenvolvedor não depender de conversas ou memória.
+Em **qualquer alteração estrutural** (novas pastas, routers, variáveis de ambiente, dependências, comandos para subir o projeto ou fluxo de deploy), **atualize este README na mesma alteração** para o próximo desenvolvedor não depender de conversas ou memória.
 
 ---
 

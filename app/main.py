@@ -27,7 +27,7 @@ def create_app() -> FastAPI:
 
     @app.get("/", tags=["root"])
     def root() -> dict[str, str]:
-        return {"message": "API viva", "docs": "/docs"}
+        return {"message": "API no ar", "docs": "/docs"}
 
     return app
 
